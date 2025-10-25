@@ -1,0 +1,149 @@
+<script setup lang="ts">
+import { ref, onMounted } from "vue";
+import { useRouter } from "vue-router";
+import { toTypedSchema } from "@vee-validate/zod";
+import { useForm } from "vee-validate";
+import { loginSchema } from "@/lib/schema";
+import { login, isAuthenticated } from "@/lib/auth";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import {
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { toast } from "vue-sonner";
+import { ArrowLeft } from "lucide-vue-next";
+import Logo from "@/assets/workflow.png";
+
+const router = useRouter();
+const isLoading = ref(false);
+
+onMounted(() => {
+  if (isAuthenticated()) {
+    router.push("/dashboard");
+  }
+});
+
+const formSchema = toTypedSchema(loginSchema);
+
+const { handleSubmit } = useForm({
+  validationSchema: formSchema,
+  initialValues: {
+    email: "",
+    password: "",
+  },
+});
+
+const onSubmit = handleSubmit(async (values) => {
+  isLoading.value = true;
+  try {
+    await login({ email: values.email, password: values.password });
+    toast.success("Welcome back!");
+    router.push("/dashboard");
+  } catch (error) {
+    toast.error(error instanceof Error ? error.message : "Login failed");
+  } finally {
+    isLoading.value = false;
+  }
+});
+</script>
+
+<template>
+  <div class="flex min-h-[80vh] items-center justify-center bg-muted/30 p-4">
+    <div class="w-full max-w-md z-20">
+      <router-link
+        to="/"
+        class="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground mb-8 transition-colors"
+      >
+        <ArrowLeft class="h-4 w-4" />
+        Back to home
+      </router-link>
+
+      <Card class="shadow-lg">
+        <CardHeader class="text-center">
+          <div class="flex justify-center mb-4">
+            <img
+              :src="Logo"
+              alt="FixFlow Logo"
+              class="w-12 h-12"
+              aria-hidden="true"
+            />
+          </div>
+          <CardTitle class="text-2xl">Welcome Back</CardTitle>
+          <CardDescription>
+            Sign in to your account to continue
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <form @submit="onSubmit" class="space-y-4">
+            <FormField v-slot="{ componentField }" name="email">
+              <FormItem>
+                <FormLabel>Email</FormLabel>
+                <FormControl>
+                  <Input
+                    type="email"
+                    placeholder="you@example.com"
+                    v-bind="componentField"
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            </FormField>
+
+            <FormField v-slot="{ componentField }" name="password">
+              <FormItem>
+                <FormLabel>Password</FormLabel>
+                <FormControl>
+                  <Input
+                    type="password"
+                    placeholder="••••••••"
+                    v-bind="componentField"
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            </FormField>
+
+            <Button type="submit" class="w-full" :disabled="isLoading">
+              {{ isLoading ? "Signing in..." : "Sign In" }}
+            </Button>
+          </form>
+
+          <div class="mt-6 text-center text-sm">
+            <span class="text-muted-foreground"> Don't have an account? </span>
+            <router-link
+              to="/auth/signup"
+              class="text-primary hover:underline font-medium ml-1"
+            >
+              Sign up
+            </router-link>
+          </div>
+
+          <div
+            class="mt-4 p-3 bg-muted/50 rounded-lg text-xs text-muted-foreground"
+          >
+            <p class="font-medium mb-1">Test credentials:</p>
+            <p>Email: test@example.com</p>
+            <p>Password: test123</p>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.gradient-hero {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+}
+</style>

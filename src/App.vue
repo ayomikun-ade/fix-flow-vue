@@ -1,7 +1,14 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import { Toaster } from "@/components/ui/sonner";
+import Navbar from "@/components/homepage/Navbar.vue";
+</script>
 
 <template>
-  <h1 class="text-3xl font-bold text-green-700">Hello World</h1>
+  <div id="app">
+    <Navbar />
+    <RouterView />
+    <Toaster />
+  </div>
 </template>
 
 <style scoped></style>
