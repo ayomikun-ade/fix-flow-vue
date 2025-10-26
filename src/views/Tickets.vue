@@ -31,6 +31,7 @@ import { Plus, Search } from "lucide-vue-next";
 import { toast } from "vue-sonner";
 import { Input } from "@/components/ui/input";
 import { isAuthenticated } from "@/lib/auth";
+import Circle from "@/assets/circle.svg";
 
 const tickets = ref<Ticket[]>([]);
 const searchQuery = ref("");
@@ -139,6 +140,14 @@ const handleCloseForm = () => {
 
 <template>
   <div class="flex flex-col max-w-[1440px] mx-auto px-4">
+    <figure className="absolute inset-0 -z-10">
+      <img
+        :src="Circle"
+        alt="Wavy background"
+        className="h-full w-full object-cover max-md:object-right"
+        aria-hidden="true"
+      />
+    </figure>
     <main class="flex-1">
       <div class="container-app py-12">
         <div
@@ -210,7 +219,7 @@ const handleCloseForm = () => {
       </div>
     </main>
 
-    <Dialog v-model:open="isFormOpen">
+    <Dialog v-model:open="isFormOpen" class="px-4">
       <DialogContent class="max-w-2xl">
         <DialogHeader>
           <DialogTitle>

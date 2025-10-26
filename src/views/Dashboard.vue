@@ -12,6 +12,7 @@ import {
   XCircle,
   ArrowRight,
 } from "lucide-vue-next";
+import Circle from "@/assets/circle.svg";
 
 const router = useRouter();
 const session = getSession();
@@ -42,6 +43,14 @@ onMounted(() => {
 
 <template>
   <div class="flex flex-col max-w-[1440px] mx-auto px-4">
+    <figure className="absolute inset-0 -z-10">
+      <img
+        :src="Circle"
+        alt="Wavy background"
+        className="h-full w-full object-cover max-md:object-right"
+        aria-hidden="true"
+      />
+    </figure>
     <main class="flex-1">
       <div class="container-app py-12">
         <div class="mb-8">

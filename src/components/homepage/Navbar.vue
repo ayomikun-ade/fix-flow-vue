@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from "vue";
+import { computed, ref, watch } from "vue";
 import { useRouter, useRoute } from "vue-router";
 import { Button } from "@/components/ui/button";
 import { LogOut } from "lucide-vue-next";
@@ -9,11 +9,20 @@ import Logo from "@/assets/workflow.svg";
 
 const router = useRouter();
 const route = useRoute();
-const authenticated = computed(() => isAuthenticated());
 
-console.log("Navbar authenticated:", authenticated.value);
+const authState = ref(isAuthenticated());
+const authenticated = computed(() => authState.value);
+
+watch(
+  () => route.path,
+  () => {
+    authState.value = isAuthenticated();
+  }
+);
+
 const handleLogout = () => {
   logout();
+  authState.value = false;
   toast.success("Logged out successfully");
   router.push("/");
 };

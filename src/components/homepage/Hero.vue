@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-vue-next";
 import WavyTop from "@/assets/wave-top.svg";
 import Wavy from "@/assets/wave.svg";
+import Circle from "@/assets/circle.svg";
 </script>
 
 <template>
@@ -26,6 +27,14 @@ import Wavy from "@/assets/wave.svg";
         aria-hidden="true"
       />
     </figure>
+    <figure className="absolute inset-0 -z-10">
+      <img
+        :src="Circle"
+        alt="Wavy background"
+        className="h-full w-full object-cover"
+        aria-hidden="true"
+      />
+    </figure>
     <div class="max-w-[700px] z-10">
       <div
         class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary mb-6 shadow-sm"
@@ -42,11 +51,9 @@ import Wavy from "@/assets/wave.svg";
         that value clarity and productivity.
       </p>
       <router-link to="/auth/signup">
-        <Button class="mt-6 mr-4">
-          Get Started <ArrowRight />
-        </Button>
+        <Button class="mt-6 mr-4"> Get Started <ArrowRight /> </Button>
       </router-link>
-      <Button class="mt-6" variant="outline">
+      <Button class="mt-6" variant="outline" as-child>
         <router-link to="/auth/login">Log In</router-link>
       </Button>
     </div>

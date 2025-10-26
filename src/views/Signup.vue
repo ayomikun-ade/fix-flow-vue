@@ -24,6 +24,8 @@ import {
 import { toast } from "vue-sonner";
 import { ArrowLeft } from "lucide-vue-next";
 import Logo from "@/assets/workflow.png";
+import Wavy from "@/assets/wave.svg";
+import Circle from "@/assets/circle.svg";
 
 const router = useRouter();
 const isLoading = ref(false);
@@ -43,6 +45,7 @@ const { handleSubmit } = useForm({
     email: "",
     password: "",
   },
+  validateOnMount: false,
 });
 
 const onSubmit = handleSubmit(async (values) => {
@@ -64,7 +67,23 @@ const onSubmit = handleSubmit(async (values) => {
 </script>
 
 <template>
-  <div class="flex min-h-[80vh] items-center justify-center bg-muted/30 p-4">
+  <div class="flex min-h-[80vh] items-center justify-center p-4">
+    <figure className="absolute bottom-0 left-0 right-0 z-0">
+      <img
+        :src="Wavy"
+        alt="Wavy background"
+        className="h-36 w-auto md:h-full md:w-full object-cover"
+        aria-hidden="true"
+      />
+    </figure>
+    <figure className="absolute inset-0 -z-10">
+      <img
+        :src="Circle"
+        alt="Wavy background"
+        className="h-full w-full object-cover max-md:object-right"
+        aria-hidden="true"
+      />
+    </figure>
     <div class="w-full max-w-md z-20">
       <router-link
         to="/"
@@ -74,7 +93,10 @@ const onSubmit = handleSubmit(async (values) => {
         Back to home
       </router-link>
 
-      <Card class="shadow-lg">
+      <Card class="shadow-lg bg-white z-10">
+        <div
+          className="w-40 h-40 rounded-full bg-[#f2f2f2] absolute -z-10 right-0 top-1/7"
+        />
         <CardHeader class="text-center">
           <div class="flex justify-center mb-4">
             <img
@@ -89,7 +111,14 @@ const onSubmit = handleSubmit(async (values) => {
         </CardHeader>
         <CardContent>
           <form @submit="onSubmit" class="space-y-4">
-            <FormField v-slot="{ componentField }" name="name">
+            <FormField
+              v-slot="{ componentField }"
+              name="name"
+              :validate-on-blur="false"
+              :validate-on-change="false"
+              :validate-on-input="false"
+              :validate-on-model-update="false"
+            >
               <FormItem>
                 <FormLabel>Full Name</FormLabel>
                 <FormControl>
@@ -99,7 +128,14 @@ const onSubmit = handleSubmit(async (values) => {
               </FormItem>
             </FormField>
 
-            <FormField v-slot="{ componentField }" name="email">
+            <FormField
+              v-slot="{ componentField }"
+              name="email"
+              :validate-on-blur="false"
+              :validate-on-change="false"
+              :validate-on-input="false"
+              :validate-on-model-update="false"
+            >
               <FormItem>
                 <FormLabel>Email</FormLabel>
                 <FormControl>
@@ -113,7 +149,14 @@ const onSubmit = handleSubmit(async (values) => {
               </FormItem>
             </FormField>
 
-            <FormField v-slot="{ componentField }" name="password">
+            <FormField
+              v-slot="{ componentField }"
+              name="password"
+              :validate-on-blur="false"
+              :validate-on-change="false"
+              :validate-on-input="false"
+              :validate-on-model-update="false"
+            >
               <FormItem>
                 <FormLabel>Password</FormLabel>
                 <FormControl>

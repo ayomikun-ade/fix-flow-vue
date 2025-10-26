@@ -19,7 +19,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Ticket } from "@/lib/types";
+import type { Ticket } from "@/lib/types";
 
 interface TicketFormProps {
   ticket?: Ticket;
@@ -45,6 +45,7 @@ const { handleSubmit } = useForm({
     status: props.ticket?.status || "open",
     priority: props.ticket?.priority || "medium",
   },
+  validateOnMount: false,
 });
 
 const onSubmit = handleSubmit((values) => {
@@ -54,7 +55,14 @@ const onSubmit = handleSubmit((values) => {
 
 <template>
   <form @submit="onSubmit" class="space-y-6">
-    <FormField v-slot="{ componentField }" name="title">
+    <FormField
+      v-slot="{ componentField }"
+      name="title"
+      :validate-on-blur="false"
+      :validate-on-change="false"
+      :validate-on-input="false"
+      :validate-on-model-update="false"
+    >
       <FormItem>
         <FormLabel>Title *</FormLabel>
         <FormControl>
@@ -68,7 +76,14 @@ const onSubmit = handleSubmit((values) => {
       </FormItem>
     </FormField>
 
-    <FormField v-slot="{ componentField }" name="description">
+    <FormField
+      v-slot="{ componentField }"
+      name="description"
+      :validate-on-blur="false"
+      :validate-on-change="false"
+      :validate-on-input="false"
+      :validate-on-model-update="false"
+    >
       <FormItem>
         <FormLabel>Description</FormLabel>
         <FormControl>
@@ -83,12 +98,19 @@ const onSubmit = handleSubmit((values) => {
     </FormField>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <FormField v-slot="{ componentField }" name="status">
+      <FormField
+        v-slot="{ componentField }"
+        name="status"
+        :validate-on-blur="false"
+        :validate-on-change="false"
+        :validate-on-input="false"
+        :validate-on-model-update="false"
+      >
         <FormItem>
           <FormLabel>Status *</FormLabel>
           <Select v-bind="componentField">
             <FormControl>
-              <SelectTrigger>
+              <SelectTrigger class="w-full">
                 <SelectValue placeholder="Select status" />
               </SelectTrigger>
             </FormControl>
@@ -102,12 +124,19 @@ const onSubmit = handleSubmit((values) => {
         </FormItem>
       </FormField>
 
-      <FormField v-slot="{ componentField }" name="priority">
+      <FormField
+        v-slot="{ componentField }"
+        name="priority"
+        :validate-on-blur="false"
+        :validate-on-change="false"
+        :validate-on-input="false"
+        :validate-on-model-update="false"
+      >
         <FormItem>
           <FormLabel>Priority</FormLabel>
           <Select v-bind="componentField">
             <FormControl>
-              <SelectTrigger>
+              <SelectTrigger class="w-full">
                 <SelectValue placeholder="Select priority" />
               </SelectTrigger>
             </FormControl>
@@ -133,7 +162,9 @@ const onSubmit = handleSubmit((values) => {
         Cancel
       </Button>
       <Button type="submit" :disabled="isLoading">
-        {{ isLoading ? "Saving..." : ticket ? "Update Ticket" : "Create Ticket" }}
+        {{
+          isLoading ? "Saving..." : ticket ? "Update Ticket" : "Create Ticket"
+        }}
       </Button>
     </div>
   </form>
