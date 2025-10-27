@@ -13,6 +13,7 @@ import {
   ArrowRight,
 } from "lucide-vue-next";
 import Circle from "@/assets/circle.svg";
+import DashboardFooter from "@/components/dashboard/DashboardFooter.vue";
 
 const router = useRouter();
 const session = getSession();
@@ -110,4 +111,5 @@ onMounted(() => {
       </div>
     </main>
   </div>
+  <DashboardFooter />
 </template>

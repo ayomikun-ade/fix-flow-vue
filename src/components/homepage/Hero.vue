@@ -8,7 +8,7 @@ import Circle from "@/assets/circle.svg";
 
 <template>
   <section
-    class="max-w-[1440px] mx-auto p-4 min-h-screen flex flex-col justify-center items-center text-center gap-6"
+    class="max-w-[1440px] mx-auto p-4 min-h-[calc(100vh-68px)] flex flex-col justify-center items-center text-center gap-6"
   >
     <figure class="absolute top-16 md:top-0 left-0 right-0 z-0">
       <img
@@ -43,8 +43,8 @@ import Circle from "@/assets/circle.svg";
       </div>
       <h1 class="font-roboto text-5xl font-bold">
         FixFlow - From
-        <span class="text-neutral-700">'Reported'</span> to
-        <span class="text-neutral-700">'Resolved'</span> in Record Time.
+        <span class="text-neutral-700">‘Reported’</span> to
+        <span class="text-neutral-700">‘Resolved’</span> in Record Time.
       </h1>
       <p class="mt-4 text-lg text-neutral-800 font-medium">
         Track, organize, and resolve support tickets seamlessly. Built for teams
