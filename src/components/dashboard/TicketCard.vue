@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Ticket } from "@/lib/types";
+import type { Ticket } from "@/lib/types";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Pencil, Trash2, Calendar } from "lucide-vue-next";
