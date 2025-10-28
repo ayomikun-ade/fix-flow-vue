@@ -14,6 +14,7 @@ import {
 } from "lucide-vue-next";
 import Circle from "@/assets/circle.svg";
 import DashboardFooter from "@/components/dashboard/DashboardFooter.vue";
+import Chart from "@/components/dashboard/Chart.vue";
 
 const router = useRouter();
 const session = getSession();
@@ -43,7 +44,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="flex flex-col max-w-[1440px] mx-auto px-4">
+  <section class="flex flex-col max-w-[1440px] mx-auto px-4">
     <figure className="absolute inset-0 -z-10">
       <img
         :src="Circle"
@@ -108,8 +109,10 @@ onMounted(() => {
             </Button>
           </div>
         </div>
+
+        <Chart />
       </div>
     </main>
-  </div>
+  </section>
   <DashboardFooter />
 </template>

@@ -32,6 +32,7 @@ import { toast } from "vue-sonner";
 import { Input } from "@/components/ui/input";
 import { isAuthenticated } from "@/lib/auth";
 import Circle from "@/assets/circle.svg";
+import DashboardFooter from "@/components/dashboard/DashboardFooter.vue";
 
 const tickets = ref<Ticket[]>([]);
 const searchQuery = ref("");
@@ -253,6 +254,9 @@ const handleCloseForm = () => {
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
+  </div>
+  <div class="absolute bottom-0 left-0 right-0">
+    <DashboardFooter />
   </div>
 </template>
 
